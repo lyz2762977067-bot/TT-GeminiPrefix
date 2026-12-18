@@ -1,12 +1,16 @@
-# Gemini 4 前缀缓存 1.0.0
+# Gemini 4 前缀缓存 2.0.0
 
-适配目标为 iOS TauriTavern v2.5.1 的 Google AI Studio 直连。仅在 makersuite、无 reverse_proxy、匹配模型时处理。默认接受 gemini-4-argon 和 gemini-4-carbon，可在扩展面板填写另一个精确 ID。不会自动切换模型。旧项目的 Argon 已转至 Carbon 计费，新项目请在 TT 选择或自定义 gemini-4-carbon。
+适配 TauriTavern v2.5.1 的 Custom 自定义中转，保留 Google AI Studio 直连兼容。默认匹配 gemini-4-argon、gemini-4-carbon，支持 google/ 和 models/ 前缀。其他中转别名可填入额外模型 ID。只按 TT 连接类型及模型匹配，不限制中转域名，不修改模型名、地址或鉴权。
+
+已安装旧版可在扩展管理中检查更新并重载。使用 Custom 发送后面板显示「Custom 中转」。未发现可移动段落表示已匹配，消息保持原样。
+
+连续发送两次后可查看最早发生变化的文本区段。仅在内存保留上一次请求的非加密指纹，切换聊天后清空。最多比较开头 128 个纯文本块（每块最多 256 个 UTF-16 单元），遇到非文本消息停止。不比较工具、采样参数或中转端改写，不能证明实际上游命中。随机头部只提示可能的变化，若要后移请使用下方标记。
 
 ## 安装和停用
 
 1. 复制安装地址 https://github.com/lyz2762977067-bot/TT-GeminiPrefix.git 。
 2. TT 的扩展管理中选择安装扩展，粘贴上面的仓库地址。按提示允许来源并重载。此版本安装器不接受本 ZIP 或单个 JS 链接。
-3. 打开扩展设置中的「Gemini 4 前缀缓存」。取消勾选可恢复原样发送。若使用下面的标记，停用、换模型或改用代理前请删除标记，避免标记直接发给模型。
+3. 打开扩展设置中的「Gemini 4 前缀缓存」。取消勾选可恢复原样发送。若使用下面的标记，停用、换模型或改用不支持的来源前请删除标记，避免标记直接发给模型。
 
 ## 使用
 
@@ -26,6 +30,6 @@
 
 ## 验证
 
-使用同一模型和预设，以超过 4096 token 的相同开头连续对话数轮。扩展面板显示本聊天最近一条助手回复的 TT 用量，包含其他模型的回复。缓存比例为 cached_tokens / input_tokens，无统计时显示未知。首次冷请求通常没有收益，短追加、过期、工具变更都可能降低命中。请对比前后多轮结果，命中率不等于账单节省比例。插件不创建显式缓存，不保证命中。
+使用同一模型和预设，以相同的长提示词开头连续对话数轮。扩展面板显示本聊天最近一条助手回复的 TT 用量，包含其他模型的回复。缓存比例为 cached_tokens / input_tokens，明确返回 0 才显示零命中，缺失则显示无有效用量数据。中转的缓存策略、统计和折扣请以服务商为准。首次冷请求通常没有收益，短追加、过期、工具变更都可能降低命中。请对比前后多轮结果，命中率不等于账单节省比例。插件不创建显式缓存，不保证命中。
 
 [Google 缓存](https://ai.google.dev/gemini-api/docs/caching) · [模型目录](https://ai.google.dev/gemini-api/docs/models) · [TT 扩展安装机制](https://github.com/Darkatse/TauriTavern/blob/v2.5.1/docs/CurrentState/ThirdPartyExtensions.md) · [请求接口](https://github.com/Darkatse/TauriTavern/blob/v2.5.1/src/scripts/openai.js)
