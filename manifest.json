@@ -1,0 +1,9 @@
+{
+  "display_name": "Gemini 4 前缀缓存",
+  "loading_order": 99,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "author": "Codex",
+  "version": "1.0.0"
+}
